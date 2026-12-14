@@ -29,13 +29,13 @@ Every request to `/mcp` and `/mcp/data` (including `initialize` and `tools/list`
 - **US Persons Only & Physical US Location:** Restricted to permitted U.S. jurisdictions. AWS WAF country filtering and per-request gateway MaxMind GeoIP2 state enforcement fail closed on non-U.S. traffic, unresolvable locations, and restricted U.S. states. Determining and complying with applicable state and local law remains the user's responsibility (see [The Plastic Curtain](https://defcad.com/plastic-curtain) and the `defcad://compliance` MCP resource).
 - **No VPNs or Offshore Proxies:** Connect directly without a VPN or proxy tunnel so edge and GeoIP2 checks resolve accurately.
 - **DEFCAD Account + GatGPT Pro or Max:** Requires an active DEFCAD account (onboarded through DEFCAD's Legio membership process) with an active **GatGPT Pro** or **GatGPT Max** subscription (legacy `gatgpt_individual` plans also remain entitled). Public MCP tool access is independent of GatGPT LLM inference allowance exhaustion.
-- **ATF FFL Verification (Item-Gated):** Server-side ATF FFL verification at [https://defcad.com/account/ffl-verification](https://defcad.com/account/ffl-verification) is required to retrieve FFL-restricted catalog items (`regulatory_status = 3`, such as machine-gun conversion devices and destructive devices) via `library_download` and restricted `mechanism_templates`. Non-restricted catalog items (standard firearm frames, receivers, lowers, magazines, accessories, and non-restricted suppressors) are open to non-FFL accounts in permitted U.S. jurisdictions.
+- **ATF FFL Verification (Optional):** Voluntary server-side ATF FFL verification is available for any signed-in DEFCAD account at [https://defcad.com/account/ffl-verification](https://defcad.com/account/ffl-verification) and unlocks restricted `mechanism_templates`. Catalog downloads via `library_download` follow DEFCAD's standard U.S./state download rules without a separate per-item FFL gate.
 
 ### Setup Steps
 
 1. Sign in or create and verify your DEFCAD account at [https://defcad.com/signup](https://defcad.com/signup).
 2. Activate a paid DEFCAD membership and **GatGPT Pro or Max** at [https://defcad.com/pricing](https://defcad.com/pricing) (billing management at [https://defcad.com/account/gatgpt/billing](https://defcad.com/account/gatgpt/billing)).
-3. Complete ATF FFL verification at [https://defcad.com/account/ffl-verification](https://defcad.com/account/ffl-verification) if you need access to FFL-restricted (`regulatory_status = 3`) catalog items or restricted mechanism templates.
+3. Complete optional ATF FFL verification at [https://defcad.com/account/ffl-verification](https://defcad.com/account/ffl-verification) if you need access to restricted mechanism templates.
 4. Create a `dc_pat_...` bearer API key at [https://defcad.com/account/api-keys](https://defcad.com/account/api-keys) (up to **5 active keys** per entitled account; revoking a key immediately invalidates active sessions and live signed URLs).
 
 ---
@@ -127,7 +127,7 @@ Add this to `.cursor/mcp.json`, `~/.cursor/mcp.json`, or your agent's `mcp.json`
 
 | Tool | Mode | Summary | Key Inputs |
 | :--- | :--- | :--- | :--- |
-| `library_download` | read-only | Mint a 15-minute signed HTTPS `GET` URL for one individual 3D geometry file (`file:<id>`) in the DEFCAD library. Subject to US/state GeoIP2, FFL verification where required, and 200/day · 1,000/month quotas. | `file_id` |
+| `library_download` | read-only | Mint a 15-minute signed HTTPS `GET` URL for one individual 3D geometry file (`file:<id>`) in the DEFCAD library. Enforces DEFCAD's standard catalog download rules (active entitlement, live catalog visibility, U.S./state GeoIP2, and 200/day · 1,000/month quotas). | `file_id` |
 | `cad_upload_init` | upload | Initialize a bring-your-own 3D geometry upload (up to 64 MiB, 24h TTL) returning a presigned `PUT` URL and `upload_id`. Use `step`/`stp`/`iges`/`igs` across all geometry tools; `stl`/`glb` are supported for `functional_labels`. | `filename, format, content_length_bytes` |
 | `cad_job_status` | read-only | Poll an asynchronous heavy CAD job by `job_id` and refresh 15-minute signed deliverable URLs when complete. | `job_id` |
 | `hand_targets` | read-only | Return anthropometric hand-contact targets and design rules for ergonomic grip and trigger geometry. | `zone, hand, finger_hand, use` |
