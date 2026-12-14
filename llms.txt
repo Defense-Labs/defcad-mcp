@@ -10,7 +10,7 @@ DEFCAD MCP exposes 18 tools at `https://mcp.defcad.com/mcp` and 7 read-only data
 - [DEFCAD & GatGPT Pro/Max Plans](https://defcad.com/pricing): Membership and GatGPT Pro/Max plan pricing.
 - [DEFCAD API Keys](https://defcad.com/account/api-keys): Generate and revoke `dc_pat_...` bearer keys (up to 5 active keys per entitled account).
 - [GatGPT Billing Management](https://defcad.com/account/gatgpt/billing): Manage GatGPT Pro/Max billing and subscriptions.
-- [ATF FFL Verification](https://defcad.com/account/ffl-verification): Complete server-side ATF FFL verification for FFL-restricted (`regulatory_status = 3`) catalog items and restricted mechanism templates.
+- [ATF FFL Verification](https://defcad.com/account/ffl-verification): Optional server-side ATF FFL verification (open to any signed-in DEFCAD account) for restricted mechanism templates.
 
 ## Worked Examples
 
