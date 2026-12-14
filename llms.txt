@@ -1,0 +1,20 @@
+# DEFCAD MCP
+
+> Stateless mechanical CAD intelligence (B-Rep feature recognition, automated 2D GD&T manufacturing drawings, 3D-printing polymer selection, parametric mechanism templates, and ergonomic fit analysis) alongside the US-verified DEFCAD CAD archive over Streamable HTTP MCP.
+
+DEFCAD MCP exposes 18 tools at `https://mcp.defcad.com/mcp` and 7 read-only datalayer and knowledge-base tools at `https://mcp.defcad.com/mcp/data` (plus the read-only `defcad://compliance` resource) for local coding and CAD agents (Claude Code, Cursor, VS Code, Windsurf, Codex, and OpenCode). Requests to `/mcp` and `/mcp/data` require a permitted U.S. location (no VPN), an active DEFCAD account with a GatGPT Pro or Max subscription, and an `Authorization: Bearer dc_pat_...` API key.
+
+## Documentation & Account Links
+
+- [DEFCAD MCP Quickstart & Tool Reference](README.md): Endpoint details, 18-tool catalog summary, onboarding, API-key setup, operational quotas, and copy-paste client configs.
+- [DEFCAD & GatGPT Pro/Max Plans](https://defcad.com/pricing): Membership and GatGPT Pro/Max plan pricing.
+- [DEFCAD API Keys](https://defcad.com/account/api-keys): Generate and revoke `dc_pat_...` bearer keys (up to 5 active keys per entitled account).
+- [GatGPT Billing Management](https://defcad.com/account/gatgpt/billing): Manage GatGPT Pro/Max billing and subscriptions.
+- [ATF FFL Verification](https://defcad.com/account/ffl-verification): Complete server-side ATF FFL verification for FFL-restricted (`regulatory_status = 3`) catalog items and restricted mechanism templates.
+
+## Worked Examples
+
+- [B-Rep Feature Recognition & Functional Labeling](examples/feature-recognition.md): Upload a STEP bracket via `cad_upload_init` and extract machining features and functional labels with `recognize_features` and `functional_labels`.
+- [Automated 2D GD&T Drawings & Assembly Packs](examples/drawings.md): Generate CNC, additive, or hybrid 2D drawing packs (`PDF`, `DXF`, `SVG`, `TDP`) and ballooned BOM assembly sheets with `cad_draw` and `cad_draw_assembly`.
+- [3D-Printing Filament & Material Matrix](examples/filament-matrix.md): Query `filament_guide` (powered by Alen Knight's GunPrintMatrix) to compare engineering polymers such as `PPA-CF`, `CF-Nylon`, `PLA Pro/Plus`, `PETG`, `ABS`, and `ASA`.
+- [Anthropometric Ergonomic Fit Check](examples/ergonomics.md): Query `hand_targets` and evaluate a STEP handle grip on server-side OCCT using `ergonomic_check`.

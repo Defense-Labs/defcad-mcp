@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "defcad": {
+      "type": "http",
+      "url": "https://mcp.defcad.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DEFCAD_API_KEY}"
+      }
+    }
+  }
+}

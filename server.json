@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.defcad/defcad-mcp",
+  "title": "DEFCAD MCP",
+  "description": "Stateless mechanical CAD intelligence, 2D GD&T drawings, and US-verified DEFCAD CAD archive tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://defcad.com",
+  "repository": {
+    "url": "https://github.com/Defense-Labs/defcad-mcp",
+    "source": "github",
+    "id": "1477851305"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.defcad.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "DEFCAD API key formatted as 'Bearer dc_pat_...'. Generate keys at https://defcad.com/account/api-keys.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer dc_pat_..."
+        }
+      ]
+    }
+  ]
+}
