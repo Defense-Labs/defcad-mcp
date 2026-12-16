@@ -3,8 +3,25 @@
   "name": "com.defcad/defcad-mcp",
   "title": "DEFCAD MCP",
   "description": "Stateless mechanical CAD intelligence, 2D GD&T drawings, and US-verified DEFCAD CAD archive tools.",
-  "version": "1.0.0",
-  "websiteUrl": "https://defcad.com",
+  "version": "1.0.1",
+  "websiteUrl": "https://defcad.com/mcp",
+  "icons": [
+    {
+      "src": "https://defcad.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://defcad.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ],
+      "theme": "light"
+    }
+  ],
   "repository": {
     "url": "https://github.com/Defense-Labs/defcad-mcp",
     "source": "github",
