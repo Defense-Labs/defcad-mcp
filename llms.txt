@@ -2,11 +2,14 @@
 
 > Stateless mechanical CAD intelligence (B-Rep feature recognition, automated 2D GD&T manufacturing drawings, 3D-printing polymer selection, parametric mechanism templates, and ergonomic fit analysis) alongside the US-verified DEFCAD CAD archive over Streamable HTTP MCP.
 
-DEFCAD MCP exposes 18 tools at `https://mcp.defcad.com/mcp` and 7 read-only datalayer and knowledge-base tools at `https://mcp.defcad.com/mcp/data` (plus the read-only `defcad://compliance` resource) for local coding and CAD agents (Claude Code, Cursor, VS Code, Windsurf, Codex, and OpenCode). Requests to `/mcp` and `/mcp/data` require a permitted U.S. location (no VPN), an active DEFCAD account with a GatGPT Pro or Max subscription, and an `Authorization: Bearer dc_pat_...` API key.
+DEFCAD MCP exposes:
+- **Free Read-Only Public Catalog (no API key, globally accessible):** `https://mcp.defcad.com/mcp/public` — stateless Streamable HTTP exposing `library_search` and `library_related` over `APPROVED_LIVE` metadata with canonical `https://defcad.com/library/<slug>` links (no downloads, no KB, no CAD compute).
+- **Full MCP Server (18 tools + `defcad://compliance`):** `https://mcp.defcad.com/mcp` and **Read-Only Datalayer & KB (7 tools):** `https://mcp.defcad.com/mcp/data` for coding and CAD agents (Hermes, Claude Code, Cursor, VS Code, Windsurf, Codex, OpenCode, Antigravity, Grok CLI, claude.ai, ChatGPT). Requests to `/mcp` and `/mcp/data` require a permitted U.S. location (no VPN), an active DEFCAD account with a GatGPT Pro or Max subscription, and either Browser OAuth 2.1 or an `Authorization: Bearer dc_pat_...` API key.
 
 ## Documentation & Account Links
 
-- [DEFCAD MCP Quickstart & Tool Reference](README.md): Endpoint details, 18-tool catalog summary, onboarding, API-key setup, operational quotas, and copy-paste client configs.
+- [DEFCAD MCP Quickstart & Tool Reference](README.md): Free Read-Only `/mcp/public` quickstart, Hermes + IDE setup snippets, 18-tool catalog summary, onboarding, API-key setup, and operational quotas.
+- [DEFCAD MCP Hub](https://defcad.com/mcp): Connector pages, copy-paste configs, and capability guides.
 - [DEFCAD & GatGPT Pro/Max Plans](https://defcad.com/pricing): Membership and GatGPT Pro/Max plan pricing.
 - [DEFCAD API Keys](https://defcad.com/account/api-keys): Generate and revoke `dc_pat_...` bearer keys (up to 5 active keys per entitled account).
 - [GatGPT Billing Management](https://defcad.com/account/gatgpt/billing): Manage GatGPT Pro/Max billing and subscriptions.

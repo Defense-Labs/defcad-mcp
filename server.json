@@ -34,12 +34,29 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "DEFCAD API key formatted as 'Bearer dc_pat_...'. Generate keys at https://defcad.com/account/api-keys.",
+          "description": "DEFCAD API key formatted as 'Bearer dc_pat_...'. Generate keys at https://defcad.com/account/api-keys (or use Browser OAuth 2.1).",
           "isRequired": true,
           "isSecret": true,
           "placeholder": "Bearer dc_pat_..."
         }
       ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.defcad.com/mcp/data",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "DEFCAD API key formatted as 'Bearer dc_pat_...'. Generate keys at https://defcad.com/account/api-keys (or use Browser OAuth 2.1).",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer dc_pat_..."
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.defcad.com/mcp/public"
     }
   ]
 }

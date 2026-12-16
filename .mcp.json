@@ -6,6 +6,10 @@
       "headers": {
         "Authorization": "Bearer ${DEFCAD_API_KEY}"
       }
+    },
+    "defcad-public": {
+      "type": "http",
+      "url": "https://mcp.defcad.com/mcp/public"
     }
   }
 }

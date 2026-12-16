@@ -2,7 +2,7 @@
 
 **Stateless mechanical CAD intelligence, automated 2D GD&T drawings, and access to the US-verified DEFCAD CAD archive over Model Context Protocol (MCP) Streamable HTTP.**
 
-DEFCAD MCP connects local coding and engineering agents (**Claude Code**, **Cursor**, **VS Code**, **Windsurf**, **Codex**, and **OpenCode**) to two capabilities through a single remote Streamable HTTP endpoint:
+DEFCAD MCP connects local coding and engineering agents (**Hermes**, **Claude Code**, **Cursor**, **VS Code**, **Windsurf**, **Codex**, **OpenCode**, **Antigravity**, **Grok CLI**) and hosted chats (**claude.ai**, **ChatGPT**) to two capabilities through remote Streamable HTTP endpoints:
 
 1. **Stateless Mechanical CAD Intelligence (Server-Side OCCT):** Upload your own `STEP`, `STP`, `IGES`, `IGS` (plus `STL`/`GLB` for labeling) geometry up to 64 MiB and run B-Rep machining feature recognition, functional zone labeling, automated 2D GD&T manufacturing and assembly drawing packs (`PDF`, `DXF`, `SVG`, `TDP`), illustrated assembly manuals, parametric mechanism templates, and anthropometric ergonomic fit checks.
 2. **US-Verified DEFCAD CAD Archive & Knowledge Base:** Search and inspect DEFCAD library entities, provenance, compatibility graphs, technical manuals, archived community threads, and the 3D-printing filament matrix powered by [Alen Knight's GunPrintMatrix](https://www.alenknight.com/GunPrintMatrix/).
@@ -15,16 +15,18 @@ DEFCAD MCP connects local coding and engineering agents (**Claude Code**, **Curs
 
 | Surface | Transport | Endpoint | Notes |
 | :--- | :--- | :--- | :--- |
-| **Full MCP Server** | Streamable HTTP | `https://mcp.defcad.com/mcp` | All **18** tools + `defcad://compliance` resource (Bearer `dc_pat_...` required) |
-| **Read-Only Datalayer & KB** | Streamable HTTP | `https://mcp.defcad.com/mcp/data` | **7** read-only search/KB/filament tools + `defcad://compliance` resource (Bearer `dc_pat_...` required) |
+| **Free Read-Only Public Catalog** | Stateless Streamable HTTP | `https://mcp.defcad.com/mcp/public` | **No API key required, globally accessible.** Exposes `library_search` & `library_related` over `APPROVED_LIVE` metadata with canonical `https://defcad.com/library/<slug>` links (no downloads or CAD compute). |
+| **Full MCP Server** | Streamable HTTP | `https://mcp.defcad.com/mcp` | All **18** tools + `defcad://compliance` resource (Browser OAuth 2.1 or Bearer `dc_pat_...` + GatGPT Pro/Max + US GeoIP) |
+| **Read-Only Datalayer & KB** | Streamable HTTP | `https://mcp.defcad.com/mcp/data` | **7** read-only search/inspect/KB/filament tools + `defcad://compliance` resource (Browser OAuth 2.1 or Bearer `dc_pat_...` + GatGPT Pro/Max + US GeoIP) |
 | **OAuth Protected Resource Metadata** | HTTPS `GET` | `https://mcp.defcad.com/.well-known/oauth-protected-resource/mcp` (and `.../mcp/data`) | Unauthenticated RFC 9728 discovery metadata |
-| **Public Catalog Preview** | HTTPS `GET` | `https://mcp.defcad.com/v1/public/library/search` | Unauthenticated approved-catalog metadata preview (read-only cards, no downloads or CAD compute) |
+| **Public Catalog Preview (REST)** | HTTPS `GET` | `https://mcp.defcad.com/v1/public/library/search` & `/v1/public/library/related` | Unauthenticated approved-catalog metadata preview (same shared `PublicCatalogService` as `/mcp/public`) |
 
 ---
 
 ## Eligibility, Onboarding & API Key Setup
 
-Every request to `/mcp` and `/mcp/data` (including `initialize` and `tools/list`) requires an `Authorization: Bearer dc_pat_...` API key; unauthenticated requests return `401 Unauthorized` with an RFC 9728 `WWW-Authenticate` header. Only `/.well-known/oauth-protected-resource/*` and `/v1/public/library/search` are unauthenticated.
+- **Free Read-Only Public Catalog (`/mcp/public`):** No API key, no login, and no GeoIP block required. Returns sanitized `APPROVED_LIVE` metadata and canonical `https://defcad.com/library/<slug>` links so any user or DEFCAD member can browse and open projects on the web immediately.
+- **Full & Data MCP (`/mcp`, `/mcp/data`):** Supports **Browser OAuth 2.1** (auto-discovered via RFC 9728 `/.well-known/oauth-protected-resource/mcp` on Claude Code, claude.ai, Cursor, Codex, and ChatGPT) or an `Authorization: Bearer dc_pat_...` API key (for Hermes and header-based clients). Unauthenticated requests return `401 Unauthorized` with an RFC 9728 `WWW-Authenticate` header.
 
 - **US Persons Only & Physical US Location:** Restricted to permitted U.S. jurisdictions. AWS WAF country filtering and per-request gateway MaxMind GeoIP2 state enforcement fail closed on non-U.S. traffic, unresolvable locations, and restricted U.S. states. Determining and complying with applicable state and local law remains the user's responsibility (see [The Plastic Curtain](https://defcad.com/plastic-curtain) and the `defcad://compliance` MCP resource).
 - **No VPNs or Offshore Proxies:** Connect directly without a VPN or proxy tunnel so edge and GeoIP2 checks resolve accurately.
@@ -42,9 +44,47 @@ Every request to `/mcp` and `/mcp/data` (including `initialize` and `tools/list`
 
 ## Client Quickstart
 
-Replace `<YOUR_DEFCAD_API_KEY>` with your `dc_pat_...` key from [https://defcad.com/account/api-keys](https://defcad.com/account/api-keys).
+### Quickstart — Free Read-Only (No API Key)
 
-### Cursor One-Click Install
+Connect immediately with zero headers to search the catalog (`library_search`, `library_related`) and get canonical `https://defcad.com/library/<slug>` project links:
+
+#### Hermes (`~/.hermes/config.yaml`)
+
+```yaml
+mcp_servers:
+  defcad_public:
+    url: "https://mcp.defcad.com/mcp/public"
+```
+
+#### Claude Code
+
+```bash
+claude mcp add --transport http defcad-public https://mcp.defcad.com/mcp/public
+```
+
+#### Cursor One-Click Install (Free Read-Only)
+
+[Install Free Read-Only DEFCAD MCP in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=defcad-public&config=eyJ1cmwiOiJodHRwczovL21jcC5kZWZjYWQuY29tL21jcC9wdWJsaWMifQ==)
+
+---
+
+### Full Access — GatGPT Pro / Max (Direct Downloads & CAD Tools)
+
+Replace `<YOUR_DEFCAD_API_KEY>` with your `dc_pat_...` key from [https://defcad.com/account/api-keys](https://defcad.com/account/api-keys) (or authenticate via Browser OAuth 2.1 on supported clients).
+
+#### Hermes (`~/.hermes/config.yaml`)
+
+Add to `~/.hermes/config.yaml` (or register with `hermes mcp add defcad`), then run `/reload-mcp` inside `hermes chat`:
+
+```yaml
+mcp_servers:
+  defcad:
+    url: "https://mcp.defcad.com/mcp"
+    headers:
+      Authorization: "Bearer <YOUR_DEFCAD_API_KEY>"
+```
+
+#### Cursor One-Click Install (GatGPT Pro)
 
 [Install DEFCAD MCP in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=defcad&config=eyJ1cmwiOiJodHRwczovL21jcC5kZWZjYWQuY29tL21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciA8WU9VUl9ERUZDQURfQVBJX0tFWT4ifX0=)
 
