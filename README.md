@@ -2,7 +2,7 @@
 
 **Stateless mechanical CAD intelligence, automated 2D GD&T drawings, and access to the US-verified DEFCAD CAD archive over Model Context Protocol (MCP) Streamable HTTP.**
 
-DEFCAD MCP connects local coding and engineering agents (**Hermes**, **Claude Code**, **Cursor**, **VS Code**, **Windsurf**, **Codex**, **OpenCode**, **Antigravity**, **Grok CLI**) and hosted chats (**claude.ai**, **ChatGPT**) to two capabilities through remote Streamable HTTP endpoints:
+DEFCAD MCP connects local coding and engineering agents (**Hermes**, **Claude Code**, **Cursor**, **VS Code**, **Windsurf**, **Codex**, **OpenCode**, **Antigravity**, **Grok CLI**) to two capabilities through remote Streamable HTTP endpoints:
 
 1. **Stateless Mechanical CAD Intelligence (Server-Side OCCT):** Upload your own `STEP`, `STP`, `IGES`, `IGS` (plus `STL`/`GLB` for labeling) geometry up to 64 MiB and run B-Rep machining feature recognition, functional zone labeling, automated 2D GD&T manufacturing and assembly drawing packs (`PDF`, `DXF`, `SVG`, `TDP`), illustrated assembly manuals, parametric mechanism templates, and anthropometric ergonomic fit checks.
 2. **US-Verified DEFCAD CAD Archive & Knowledge Base:** Search and inspect DEFCAD library entities, provenance, compatibility graphs, technical manuals, archived community threads, and the 3D-printing filament matrix powered by [Alen Knight's GunPrintMatrix](https://www.alenknight.com/GunPrintMatrix/).
@@ -26,7 +26,7 @@ DEFCAD MCP connects local coding and engineering agents (**Hermes**, **Claude Co
 ## Eligibility, Onboarding & API Key Setup
 
 - **Free Read-Only Public Catalog (`/mcp/public`):** No API key, no login, and no GeoIP block required. Returns sanitized `APPROVED_LIVE` metadata and canonical `https://defcad.com/library/<slug>` links so any user or DEFCAD member can browse and open projects on the web immediately.
-- **Full & Data MCP (`/mcp`, `/mcp/data`):** Supports **Browser OAuth 2.1** (auto-discovered via RFC 9728 `/.well-known/oauth-protected-resource/mcp` on Claude Code, claude.ai, Cursor, Codex, and ChatGPT) or an `Authorization: Bearer dc_pat_...` API key (for Hermes and header-based clients). Unauthenticated requests return `401 Unauthorized` with an RFC 9728 `WWW-Authenticate` header.
+- **Full & Data MCP (`/mcp`, `/mcp/data`):** Supports **Browser OAuth 2.1** (auto-discovered via RFC 9728 `/.well-known/oauth-protected-resource/mcp` on Claude Code, Cursor, and Codex) or an `Authorization: Bearer dc_pat_...` API key (for Hermes and header-based clients). Unauthenticated requests return `401 Unauthorized` with an RFC 9728 `WWW-Authenticate` header.
 
 - **US Persons Only & Physical US Location:** Restricted to permitted U.S. jurisdictions. AWS WAF country filtering and per-request gateway MaxMind GeoIP2 state enforcement fail closed on non-U.S. traffic, unresolvable locations, and restricted U.S. states. Determining and complying with applicable state and local law remains the user's responsibility (see [The Plastic Curtain](https://defcad.com/plastic-curtain) and the `defcad://compliance` MCP resource).
 - **No VPNs or Offshore Proxies:** Connect directly without a VPN or proxy tunnel so edge and GeoIP2 checks resolve accurately.

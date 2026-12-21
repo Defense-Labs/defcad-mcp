@@ -4,7 +4,7 @@
 
 DEFCAD MCP exposes:
 - **Free Read-Only Public Catalog (no API key, globally accessible):** `https://mcp.defcad.com/mcp/public` — stateless Streamable HTTP exposing `library_search` and `library_related` over `APPROVED_LIVE` metadata with canonical `https://defcad.com/library/<slug>` links (no downloads, no KB, no CAD compute).
-- **Full MCP Server (18 tools + `defcad://compliance`):** `https://mcp.defcad.com/mcp` and **Read-Only Datalayer & KB (7 tools):** `https://mcp.defcad.com/mcp/data` for coding and CAD agents (Hermes, Claude Code, Cursor, VS Code, Windsurf, Codex, OpenCode, Antigravity, Grok CLI, claude.ai, ChatGPT). Requests to `/mcp` and `/mcp/data` require a permitted U.S. location (no VPN), an active DEFCAD account with a GatGPT Pro or Max subscription, and either Browser OAuth 2.1 or an `Authorization: Bearer dc_pat_...` API key.
+- **Full MCP Server (18 tools + `defcad://compliance`):** `https://mcp.defcad.com/mcp` and **Read-Only Datalayer & KB (7 tools):** `https://mcp.defcad.com/mcp/data` for coding and CAD agents (Hermes, Claude Code, Cursor, VS Code, Windsurf, Codex, OpenCode, Antigravity, Grok CLI). Requests to `/mcp` and `/mcp/data` require a permitted U.S. location (no VPN), an active DEFCAD account with a GatGPT Pro or Max subscription, and either Browser OAuth 2.1 or an `Authorization: Bearer dc_pat_...` API key.
 
 ## Documentation & Account Links
 
